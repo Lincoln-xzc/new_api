@@ -1,0 +1,117 @@
+<h2>新的 UI 应该服务谁？</h2>
+<p class="subtitle">先选信息架构方向。这里用中转平台的真实内容：Key、余额、模型、用量、套餐、渠道。</p>
+
+<div class="cards">
+  <div class="card" data-choice="user-first" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="display:flex; min-height:310px; background:#f8fafc; border-radius:14px; overflow:hidden; border:1px solid #e5e7eb;">
+        <div style="width:150px; background:#fff; border-right:1px solid #e5e7eb; padding:14px;">
+          <div style="font-weight:700; margin-bottom:18px;">API Console</div>
+          <div style="display:grid; gap:8px; font-size:12px;">
+            <div style="background:#111827; color:#fff; padding:8px 10px; border-radius:8px;">概览</div>
+            <div style="padding:8px 10px;">API Keys</div>
+            <div style="padding:8px 10px;">模型与价格</div>
+            <div style="padding:8px 10px;">使用日志</div>
+            <div style="padding:8px 10px;">充值/套餐</div>
+            <div style="padding:8px 10px;">接入文档</div>
+          </div>
+        </div>
+        <div style="flex:1; padding:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+              <div style="font-size:18px; font-weight:750;">今天能不能用，一眼看清</div>
+              <div style="font-size:12px; color:#64748b;">余额、Key 状态、可用模型、失败率</div>
+            </div>
+            <button class="mock-button">复制 Base URL</button>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px;">
+            <div class="placeholder" style="height:74px;">余额<br><b>$18.40</b></div>
+            <div class="placeholder" style="height:74px;">本月消耗<br><b>$3.72</b></div>
+            <div class="placeholder" style="height:74px;">可用模型<br><b>76</b></div>
+            <div class="placeholder" style="height:74px;">Key 状态<br><b>正常</b></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.2fr .8fr; gap:12px;">
+            <div class="placeholder" style="height:132px;">最近请求日志</div>
+            <div class="placeholder" style="height:132px;">接入代码 / SDK 示例</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 用户自助控制台</h3>
+      <p>最适合商业 API 中转平台。普通用户只看余额、Key、模型、日志、套餐；管理员功能收进独立区域。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="ops-first" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="display:flex; min-height:310px; background:#f8fafc; border-radius:14px; overflow:hidden; border:1px solid #e5e7eb;">
+        <div style="width:170px; background:#fff; border-right:1px solid #e5e7eb; padding:14px;">
+          <div style="font-weight:700; margin-bottom:18px;">Gateway Ops</div>
+          <div style="display:grid; gap:8px; font-size:12px;">
+            <div style="background:#111827; color:#fff; padding:8px 10px; border-radius:8px;">平台概览</div>
+            <div style="padding:8px 10px;">渠道池</div>
+            <div style="padding:8px 10px;">模型路由</div>
+            <div style="padding:8px 10px;">成本/利润</div>
+            <div style="padding:8px 10px;">用户与套餐</div>
+            <div style="padding:8px 10px;">告警</div>
+          </div>
+        </div>
+        <div style="flex:1; padding:18px;">
+          <div style="font-size:18px; font-weight:750; margin-bottom:4px;">管理员运营面板</div>
+          <div style="font-size:12px; color:#64748b; margin-bottom:16px;">渠道健康、消耗成本、收入利润、模型分发</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;">
+            <div class="placeholder" style="height:82px;">收入<br><b>$1,240</b></div>
+            <div class="placeholder" style="height:82px;">成本<br><b>$730</b></div>
+            <div class="placeholder" style="height:82px;">利润<br><b>$510</b></div>
+          </div>
+          <div class="placeholder" style="height:136px;">渠道状态矩阵 / 模型路由健康</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 管理员运营中心</h3>
+      <p>适合你自己管渠道、号池、成本利润。普通用户页面会比较弱，需要再单独做用户端。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="min-height:310px; background:#f8fafc; border-radius:14px; overflow:hidden; border:1px solid #e5e7eb;">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; padding:0 16px;">
+          <b>Model Gateway</b>
+          <div style="display:flex; gap:8px; font-size:12px;">
+            <span>模型广场</span><span>文档</span><span>控制台</span><span>管理</span>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:160px 1fr; min-height:258px;">
+          <div style="background:#fff; border-right:1px solid #e5e7eb; padding:14px; display:grid; align-content:start; gap:8px; font-size:12px;">
+            <div style="background:#111827; color:#fff; padding:8px 10px; border-radius:8px;">我的 API</div>
+            <div style="padding:8px 10px;">模型价格</div>
+            <div style="padding:8px 10px;">日志</div>
+            <div style="padding:8px 10px;">套餐</div>
+            <div style="margin-top:10px; color:#94a3b8;">管理员</div>
+            <div style="padding:8px 10px;">渠道</div>
+            <div style="padding:8px 10px;">模型</div>
+          </div>
+          <div style="padding:18px;">
+            <div class="placeholder" style="height:74px; margin-bottom:12px;">欢迎回来：复制 Key、查看余额、开始接入</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="placeholder" style="height:150px;">用户常用任务</div>
+              <div class="placeholder" style="height:150px;">管理员快捷状态</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 混合型门户</h3>
+      <p>用户端和管理端共用同一套结构。实施快，但信息层级容易继续混在一起。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>我的建议</h3>
+  <p>优先选 A：先把普通用户体验做干净，再给管理员保留一个清晰的运营后台。中转平台的用户不是来调参的，他们是来拿 Key、看模型、看账单、查错误的。</p>
+</div>

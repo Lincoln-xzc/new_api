@@ -1,24 +1,5 @@
-/*
-Copyright (C) 2023-2026 QuantumNous
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as
-published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
-
-For commercial licensing, please contact support@quantumnous.com
-*/
-import { Settings, Zap, BarChart3 } from 'lucide-react'
+import { BarChart3, CreditCard, KeyRound, LibraryBig } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { AnimateInView } from '@/components/animate-in-view'
 
 export function HowItWorks() {
   const { t } = useTranslation()
@@ -26,62 +7,73 @@ export function HowItWorks() {
   const steps = [
     {
       num: '1',
-      title: t('Configure'),
+      title: t('Publish the model catalog'),
       desc: t(
-        'Add your API keys, set up channels and configure access permissions'
+        'Expose available models, group access, and pricing so customers know exactly what they can call.'
       ),
-      icon: <Settings className='size-6' strokeWidth={1.5} />,
+      icon: <LibraryBig className='size-6' strokeWidth={1.5} />,
     },
     {
       num: '2',
-      title: t('Connect'),
+      title: t('Sell credits and issue keys'),
       desc: t(
-        'Connect through OpenAI, Claude, Gemini, and other compatible API routes'
+        'Users register, recharge, choose a plan, and create OpenAI-compatible keys from the console.'
       ),
-      icon: <Zap className='size-6' strokeWidth={1.5} />,
+      icon: <KeyRound className='size-6' strokeWidth={1.5} />,
     },
     {
       num: '3',
-      title: t('Monitor'),
-      desc: t('Track usage, costs and performance with real-time analytics'),
+      title: t('Route, bill, and reconcile'),
+      desc: t(
+        'Every request is routed through the healthiest channel, logged with token usage, and settled against quota.'
+      ),
       icon: <BarChart3 className='size-6' strokeWidth={1.5} />,
     },
   ]
 
   return (
-    <section className='border-border/40 relative z-10 border-t px-6 py-24 md:py-32'>
+    <section className='px-6 py-20 md:py-24'>
       <div className='mx-auto max-w-6xl'>
-        <AnimateInView className='mb-16 text-center md:mb-20'>
-          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
-            {t('How It Works')}
+        <div className='mb-12 max-w-xl'>
+          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase'>
+            {t('Launch flow')}
           </p>
-          <h2 className='text-2xl font-bold tracking-tight md:text-3xl'>
-            {t('Three steps to get started')}
+          <h2 className='max-w-lg text-2xl font-semibold tracking-tight md:text-3xl'>
+            {t('From model supply to customer billing in one loop')}
           </h2>
-        </AnimateInView>
+        </div>
 
-        <div className='grid gap-8 md:grid-cols-3 md:gap-12'>
-          {steps.map((step, i) => (
-            <AnimateInView
-              key={step.num}
-              delay={i * 150}
-              animation='fade-up'
-              className='relative flex flex-col items-center text-center'
-            >
-              <div className='relative mb-6'>
-                <div className='text-muted-foreground border-border/50 bg-muted/30 flex size-16 items-center justify-center rounded-2xl border transition-colors'>
-                  {step.icon}
-                </div>
-                <div className='bg-foreground text-background absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full text-xs font-bold'>
-                  {step.num}
-                </div>
+        <div className='grid gap-6 md:grid-cols-3'>
+          {steps.map((step) => (
+            <div key={step.num} className='group relative rounded-lg border p-6 transition-colors hover:bg-muted/20'>
+              <div className='text-muted-foreground/20 absolute top-4 right-4 font-mono text-4xl font-bold'>
+                {step.num}
               </div>
-              <h3 className='mb-2 text-base font-semibold'>{step.title}</h3>
-              <p className='text-muted-foreground max-w-[240px] text-sm leading-relaxed'>
+              <div className='text-foreground relative mb-5 flex size-12 items-center justify-center rounded-md border'>
+                {step.icon}
+              </div>
+              <h3 className='relative mb-2 text-base font-semibold'>{step.title}</h3>
+              <p className='text-muted-foreground relative text-sm leading-relaxed'>
                 {step.desc}
               </p>
-            </AnimateInView>
+            </div>
           ))}
+        </div>
+
+        <div className='mt-10 rounded-lg border bg-muted/20 p-5 md:p-6'>
+          <div className='flex items-start gap-4'>
+            <div className='text-primary flex size-10 shrink-0 items-center justify-center rounded-md border bg-background'>
+              <CreditCard className='size-5' />
+            </div>
+            <div>
+              <p className='mb-1 font-medium'>{t('Revenue follows usage')}</p>
+              <p className='text-muted-foreground text-sm leading-relaxed'>
+                {t(
+                  'The platform connects registration, recharge, API key creation, routing, and usage logs so the customer path feels complete instead of experimental.'
+                )}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

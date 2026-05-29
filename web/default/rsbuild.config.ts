@@ -65,6 +65,7 @@ export default defineConfig(({ envMode }) => {
     },
     server: {
       host: '0.0.0.0',
+      port: 3001,
       proxy: devProxy,
     },
     output: {
@@ -101,3 +102,4 @@ export default defineConfig(({ envMode }) => {
     },
   }
 })
+

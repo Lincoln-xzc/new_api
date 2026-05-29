@@ -1,8 +1,8 @@
 <div align="center">
 
-![new-api](/web/default/public/logo.png)
+![Astra Relay](/web/default/public/logo.svg)
 
-# New API
+# Astra Relay
 
 🍥 **Passerelle de modèles étendus de nouvelle génération et système de gestion d'actifs d'IA**
 
@@ -469,7 +469,7 @@ Si les politiques de votre organisation ne permettent pas l'utilisation de logic
 
 <div align="center">
 
-### 💖 Merci d'utiliser New API
+### 💖 Merci d'utiliser Astra Relay
 
 Si ce projet vous est utile, bienvenue à nous donner une ⭐️ Étoile！
 

@@ -29,10 +29,9 @@ import {
   Command,
   Radio,
   FlaskConical,
-  MessageSquare,
   CreditCard,
-  ListTodo,
   Settings,
+  BookOpen,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { WORKSPACE_IDS } from '@/components/layout/lib/workspace-registry'
@@ -52,24 +51,8 @@ export function useSidebarData(): SidebarData {
     ],
     navGroups: [
       {
-        id: 'chat',
-        title: t('Chat'),
-        items: [
-          {
-            title: t('Playground'),
-            url: '/playground',
-            icon: FlaskConical,
-          },
-          {
-            title: t('Chat'),
-            icon: MessageSquare,
-            type: 'chat-presets',
-          },
-        ],
-      },
-      {
         id: 'general',
-        title: t('General'),
+        title: t('Console'),
         items: [
           {
             title: t('Overview'),
@@ -77,14 +60,14 @@ export function useSidebarData(): SidebarData {
             icon: Activity,
           },
           {
-            title: t('Dashboard'),
-            url: '/dashboard/models',
-            icon: LayoutDashboard,
-          },
-          {
             title: t('API Keys'),
             url: '/keys',
             icon: Key,
+          },
+          {
+            title: t('Models'),
+            url: '/pricing',
+            icon: Box,
           },
           {
             title: t('Usage Logs'),
@@ -92,23 +75,11 @@ export function useSidebarData(): SidebarData {
             icon: FileText,
           },
           {
-            title: t('Task Logs'),
-            url: '/usage-logs/task',
-            activeUrls: ['/usage-logs/drawing'],
-            configUrls: ['/usage-logs/drawing', '/usage-logs/task'],
-            icon: ListTodo,
-          },
-        ],
-      },
-      {
-        id: 'personal',
-        title: t('Personal'),
-        items: [
-          {
             title: t('Wallet'),
             url: '/wallet',
             icon: Wallet,
           },
+
           {
             title: t('Profile'),
             url: '/profile',
@@ -120,6 +91,16 @@ export function useSidebarData(): SidebarData {
         id: 'admin',
         title: t('Admin'),
         items: [
+          {
+            title: t('Playground'),
+            url: '/playground',
+            icon: FlaskConical,
+          },
+          {
+            title: t('Dashboard'),
+            url: '/dashboard/models',
+            icon: LayoutDashboard,
+          },
           {
             title: t('Channels'),
             url: '/channels',
@@ -156,3 +137,4 @@ export function useSidebarData(): SidebarData {
     ],
   }
 }
+

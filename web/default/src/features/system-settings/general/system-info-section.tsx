@@ -21,6 +21,7 @@ import type { Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { RotateCcw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { DEFAULT_LOGO, DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -47,13 +48,23 @@ import { SettingsSection } from '../components/settings-section'
 import { useSettingsForm } from '../hooks/use-settings-form'
 import { useUpdateOption } from '../hooks/use-update-option'
 
+const logoUrlSchema = z.string().url()
+const logoSourceSchema = z
+  .string()
+  .refine(
+    (value) =>
+      value === '' ||
+      value.startsWith('/') ||
+      logoUrlSchema.safeParse(value).success
+  )
+
 const _systemInfoSchema = z.object({
   theme: z.object({
     frontend: z.enum(['default', 'classic']),
   }),
   SystemName: z.string().min(1),
   ServerAddress: z.string().optional(),
-  Logo: z.string().url().optional().or(z.literal('')),
+  Logo: logoSourceSchema,
   Footer: z.string().optional(),
   About: z.string().optional(),
   HomePageContent: z.string().optional(),
@@ -196,7 +207,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
                 <FormItem>
                   <FormLabel>{t('System Name')}</FormLabel>
                   <FormControl>
-                    <Input placeholder={t('New API')} {...field} />
+                    <Input placeholder={DEFAULT_SYSTEM_NAME} {...field} />
                   </FormControl>
                   <FormDescription>
                     {t('The name displayed across the application')}
@@ -232,10 +243,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
                 <FormItem>
                   <FormLabel>{t('Logo URL')}</FormLabel>
                   <FormControl>
-                    <Input
-                      placeholder={t('https://example.com/logo.png')}
-                      {...field}
-                    />
+                    <Input placeholder={DEFAULT_LOGO} {...field} />
                   </FormControl>
                   <FormDescription>
                     {t('URL to your logo image (optional)')}
@@ -300,7 +308,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
                   <FormLabel>{t('Home Page Content')}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder={t('Welcome to our New API...')}
+                      placeholder={`Welcome to our ${DEFAULT_SYSTEM_NAME}...`}
                       rows={6}
                       {...field}
                     />

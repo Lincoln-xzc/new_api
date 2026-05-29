@@ -21,8 +21,10 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'New API'
-export const DEFAULT_LOGO = '/logo.png'
+export const DEFAULT_SYSTEM_NAME = 'Astra Relay'
+export const DEFAULT_LOGO = '/logo.svg'
+export const LEGACY_SYSTEM_NAME = 'New API'
+export const LEGACY_LOGO = '/logo.png'
 
 // LocalStorage Keys
 export const STORAGE_KEYS = {

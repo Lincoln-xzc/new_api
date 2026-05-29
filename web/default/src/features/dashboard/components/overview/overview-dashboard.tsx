@@ -30,7 +30,6 @@ import {
   FileText,
   KeyRound,
   ListChecks,
-  Play,
   RadioTower,
   ShieldCheck,
   TerminalSquare,
@@ -67,20 +66,18 @@ const SETUP_GUIDE_VISIBILITY_STORAGE_KEY =
   'dashboard_overview_setup_guide_expanded'
 
 const SETUP_GUIDE_CODE_PATTERN = [
-  'const request = await client.responses.create({',
+  'const response = await client.chat.completions.create({',
   "  model: 'gpt-4.1-mini',",
-  "  input: 'Start routing traffic',",
+  "  messages: [{ role: 'user', content: 'Hello' }],",
   '})',
   '',
-  'if (request.output_text) {',
-  '  console.log(request.output_text)',
-  '}',
+  'console.log(response.choices[0]?.message?.content)',
 ].join('\n')
 
 type DashboardActionPath =
   | '/keys'
   | '/wallet'
-  | '/playground'
+  | '/docs'
   | '/channels'
   | '/usage-logs'
   | '/pricing'
@@ -180,7 +177,7 @@ function SetupGuideBackdrop(props: { compact?: boolean }) {
     <>
       <div
         className={cn(
-          'pointer-events-none absolute inset-0 bg-[linear-gradient(112deg,oklch(0.97_0.04_250/.92)_0%,oklch(0.95_0.08_315/.82)_38%,oklch(0.96_0.12_92/.78)_74%,oklch(0.94_0.1_132/.62)_100%)] dark:opacity-25',
+          'pointer-events-none absolute inset-0 bg-[linear-gradient(112deg,oklch(0.98_0.01_260/.92)_0%,oklch(0.96_0.02_210/.84)_46%,oklch(0.97_0.02_155/.72)_100%)] dark:opacity-25',
           props.compact
             ? '[mask-image:linear-gradient(90deg,black_0%,black_48%,transparent_74%)] opacity-55'
             : 'opacity-85'
@@ -492,9 +489,9 @@ export function OverviewDashboard() {
         completed: remainQuota > 0 || usedQuota > 0,
       },
       {
-        title: t('Send a request'),
-        description: t('Verify routing with Playground or your client'),
-        to: '/playground',
+        title: t('Connect your client'),
+        description: t('Copy the Base URL and send your first API request'),
+        to: '/docs',
         icon: TerminalSquare,
         completed: requestCount > 0,
       },
@@ -505,10 +502,10 @@ export function OverviewDashboard() {
   const quickActions = useMemo<QuickAction[]>(
     () => [
       {
-        title: t('Playground'),
-        description: t('Test models and prompts from the browser'),
-        to: '/playground',
-        icon: Play,
+        title: t('Models'),
+        description: t('Review available models and prices before scaling'),
+        to: '/pricing',
+        icon: BookOpen,
       },
       {
         title: t('Channels'),
@@ -524,10 +521,10 @@ export function OverviewDashboard() {
         icon: FileText,
       },
       {
-        title: t('Pricing'),
-        description: t('Review model rates before scaling traffic'),
-        to: '/pricing',
-        icon: BookOpen,
+        title: t('Docs'),
+        description: t('Copy Base URL and SDK examples for your app'),
+        to: '/docs',
+        icon: TerminalSquare,
       },
     ],
     [t]
@@ -609,11 +606,11 @@ export function OverviewDashboard() {
                         {t('Get started')}
                       </div>
                       <h3 className='text-xl font-semibold tracking-tight sm:text-2xl'>
-                        {t('Build on your API gateway in minutes')}
+                        {t('Your API gateway, ready for production')}
                       </h3>
                       <p className='text-muted-foreground max-w-xl text-sm leading-relaxed'>
                         {t(
-                          'A focused home for keys, balance, routing, and service health.'
+                          'Check keys, balance, models, and usage without touching tuning parameters.'
                         )}
                       </p>
                     </div>
@@ -657,10 +654,10 @@ export function OverviewDashboard() {
             <div className='flex h-full flex-col gap-4'>
               <div className='flex flex-col gap-1'>
                 <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
-                  {t('Recommended actions')}
+                  {t('Common tasks')}
                 </div>
                 <h3 className='text-lg font-semibold tracking-tight'>
-                  {t('Keep the platform ready')}
+                  {t('Manage your API access')}
                 </h3>
               </div>
               <div className='grid gap-2'>

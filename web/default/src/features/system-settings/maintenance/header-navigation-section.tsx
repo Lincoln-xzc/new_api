@@ -48,7 +48,6 @@ const headerNavSchema = z.object({
   rankingsEnabled: z.boolean(),
   rankingsRequireAuth: z.boolean(),
   docs: z.boolean(),
-  about: z.boolean(),
 })
 
 type HeaderNavFormValues = z.infer<typeof headerNavSchema>
@@ -83,10 +82,6 @@ const toFormValues = (config: HeaderNavModulesConfig): HeaderNavFormValues => ({
       : Boolean(config.rankings.requireAuth),
   docs:
     config.docs === undefined ? HEADER_NAV_DEFAULT.docs : Boolean(config.docs),
-  about:
-    config.about === undefined
-      ? HEADER_NAV_DEFAULT.about
-      : Boolean(config.about),
 })
 
 export function HeaderNavigationSection({
@@ -107,12 +102,15 @@ export function HeaderNavigationSection({
   }, [formDefaults, form])
 
   const onSubmit = async (values: HeaderNavFormValues) => {
+    const restConfig = { ...config } as HeaderNavModulesConfig & {
+      about?: boolean
+    }
+    delete restConfig.about
     const payload: HeaderNavModulesConfig = {
-      ...config,
+      ...restConfig,
       home: values.home,
       console: values.console,
       docs: values.docs,
-      about: values.about,
       pricing: {
         ...(config.pricing ?? HEADER_NAV_DEFAULT.pricing),
         enabled: values.pricingEnabled,
@@ -158,12 +156,7 @@ export function HeaderNavigationSection({
     {
       key: 'docs',
       title: t('Docs'),
-      description: t('Documentation or external knowledge base.'),
-    },
-    {
-      key: 'about',
-      title: t('About'),
-      description: t('Static page describing the platform.'),
+      description: t('In-app integration guide for API access.'),
     },
   ]
 
@@ -180,7 +173,7 @@ export function HeaderNavigationSection({
       enabledKey: 'pricingEnabled',
       requireAuthKey: 'pricingRequireAuth',
       requireAuthDependsOn: 'pricingEnabled',
-      title: t('Model Square'),
+      title: t('Available models'),
       description: t('Public model catalog and pricing page.'),
       requireAuthTitle: t('Require login to view models'),
       requireAuthDescription: t(

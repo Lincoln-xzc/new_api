@@ -103,11 +103,11 @@ func (user *User) SetSetting(setting dto.UserSetting) {
 func generateDefaultSidebarConfigForRole(userRole int) string {
 	defaultConfig := map[string]interface{}{}
 
-	// 聊天区域 - 所有用户都可以访问
+	// 聊天区域默认关闭给普通用户，保留给管理员作为调试工具。
 	defaultConfig["chat"] = map[string]interface{}{
-		"enabled":    true,
-		"playground": true,
-		"chat":       true,
+		"enabled":    userRole >= common.RoleAdminUser,
+		"playground": userRole >= common.RoleAdminUser,
+		"chat":       userRole >= common.RoleAdminUser,
 	}
 
 	// 控制台区域 - 所有用户都可以访问

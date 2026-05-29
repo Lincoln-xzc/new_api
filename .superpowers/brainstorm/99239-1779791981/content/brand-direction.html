@@ -1,0 +1,69 @@
+<h2>New Brand Direction</h2>
+<p class="subtitle">I am moving forward with Option A unless you ask for a different tone.</p>
+
+<div class="cards">
+  <div class="card selected" data-choice="astra-relay" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;min-height:220px;background:#0f172a;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:22px;">
+        <svg width="112" height="112" viewBox="0 0 180 180" aria-label="Astra Relay logo">
+          <defs>
+            <linearGradient id="astraA" x1="28" y1="18" x2="152" y2="162" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#22d3ee"/>
+              <stop offset="0.52" stop-color="#4f46e5"/>
+              <stop offset="1" stop-color="#f43f5e"/>
+            </linearGradient>
+            <linearGradient id="astraB" x1="132" y1="35" x2="45" y2="145" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#f8fafc"/>
+              <stop offset="1" stop-color="#67e8f9"/>
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" rx="42" fill="#0f172a"/>
+          <path d="M49 38h82l30 52-30 52H49L19 90z" fill="none" stroke="url(#astraA)" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M47 108c25 22 63 20 86-4 14-15 20-35 15-54" fill="none" stroke="url(#astraA)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M90 54l9 27 27 9-27 9-9 27-9-27-27-9 27-9z" fill="url(#astraB)"/>
+        </svg>
+        <div style="font-size:28px;font-weight:700;color:#f8fafc;letter-spacing:0;">Astra Relay</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Option A - Astra Relay</h3>
+      <p>Precise, technical, and memorable. The mark combines a gateway hexagon, relay arc, and AI star.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="nexus-api" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;min-height:220px;background:#111827;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:22px;">
+        <svg width="112" height="112" viewBox="0 0 180 180" aria-label="Nexus API logo">
+          <rect width="180" height="180" rx="42" fill="#111827"/>
+          <circle cx="90" cy="90" r="52" fill="none" stroke="#38bdf8" stroke-width="12"/>
+          <path d="M52 92h76M90 54v72" stroke="#a78bfa" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="90" cy="90" r="14" fill="#f8fafc"/>
+        </svg>
+        <div style="font-size:28px;font-weight:700;color:#f8fafc;letter-spacing:0;">Nexus API</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Option B - Nexus API</h3>
+      <p>Clear and direct, but less distinctive and easier to confuse with other API products.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="lumen-gate" onclick="toggleSelect(this)">
+    <div class="card-image" style="display:flex;align-items:center;justify-content:center;min-height:220px;background:#172554;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:22px;">
+        <svg width="112" height="112" viewBox="0 0 180 180" aria-label="Lumen Gate logo">
+          <rect width="180" height="180" rx="42" fill="#172554"/>
+          <path d="M54 138V78c0-24 16-40 36-40s36 16 36 40v60" fill="none" stroke="#fde68a" stroke-width="15" stroke-linecap="round"/>
+          <path d="M70 98h40M90 74v48" stroke="#f8fafc" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="90" cy="98" r="44" fill="none" stroke="#22c55e" stroke-width="8" opacity=".75"/>
+        </svg>
+        <div style="font-size:28px;font-weight:700;color:#f8fafc;letter-spacing:0;">Lumen Gate</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Option C - Lumen Gate</h3>
+      <p>Friendlier and brighter, but it reads more like infrastructure security than AI routing.</p>
+    </div>
+  </div>
+</div>

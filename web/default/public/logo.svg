@@ -1,0 +1,18 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Astra Relay</title>
+  <defs>
+    <linearGradient id="astra-relay-ring" x1="28" y1="18" x2="152" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.52" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="astra-relay-star" x1="132" y1="35" x2="45" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#67E8F9"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="42" fill="#0F172A"/>
+  <path d="M49 38H131L161 90L131 142H49L19 90L49 38Z" fill="none" stroke="url(#astra-relay-ring)" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M47 108C72 130 110 128 133 104C147 89 153 69 148 50" fill="none" stroke="url(#astra-relay-ring)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M90 54L99 81L126 90L99 99L90 126L81 99L54 90L81 81L90 54Z" fill="url(#astra-relay-star)"/>
+</svg>

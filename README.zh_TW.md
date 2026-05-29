@@ -1,8 +1,8 @@
 <div align="center">
 
-![new-api](/web/default/public/logo.png)
+![Astra Relay](/web/default/public/logo.svg)
 
-# New API
+# Astra Relay
 
 🍥 **新一代大模型網關與AI資產管理系統**
 
@@ -469,7 +469,7 @@ docker run --name new-api -d --restart always \
 
 <div align="center">
 
-### 💖 感謝使用 New API
+### 💖 感謝使用 Astra Relay
 
 如果這個項目對你有幫助，歡迎給我們一個 ⭐️ Star！
 

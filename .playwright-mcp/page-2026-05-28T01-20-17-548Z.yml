@@ -1,0 +1,101 @@
+- generic [ref=e2]:
+  - generic [ref=e6]:
+    - banner:
+      - navigation [ref=e8]:
+        - link "logo Astra Relay" [ref=e9] [cursor=pointer]:
+          - /url: /
+          - img "logo" [ref=e11]
+          - generic [ref=e12]: Astra Relay
+        - generic [ref=e13]:
+          - link "主页" [ref=e14] [cursor=pointer]:
+            - /url: /
+          - link "控制台" [ref=e15] [cursor=pointer]:
+            - /url: /dashboard
+          - link "可用模型" [ref=e16] [cursor=pointer]:
+            - /url: /pricing
+          - link "排行榜" [ref=e17] [cursor=pointer]:
+            - /url: /rankings
+          - link "文档" [ref=e18] [cursor=pointer]:
+            - /url: /docs
+          - button "更改语言" [ref=e20] [cursor=pointer]:
+            - img
+            - generic [ref=e21]: 更改语言
+          - button "切换主题" [ref=e22] [cursor=pointer]:
+            - img
+            - generic [ref=e23]: 切换主题
+          - button "通知" [ref=e25] [cursor=pointer]:
+            - img
+          - button "登录" [ref=e27] [cursor=pointer]
+    - main [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - paragraph [ref=e31]: 模型清单
+          - heading "可用模型" [level=1] [ref=e32]
+          - paragraph [ref=e33]: 查找模型 ID，比较价格，然后复制到你的客户端中使用。
+          - generic [ref=e34]:
+            - button "查看可用模型" [ref=e35] [cursor=pointer]:
+              - text: 查看可用模型
+              - img
+            - button "排行榜" [ref=e36] [cursor=pointer]:
+              - img
+              - text: 排行榜
+        - complementary [ref=e37]:
+          - generic [ref=e38]:
+            - generic [ref=e39]:
+              - generic [ref=e40]:
+                - img [ref=e41]
+                - text: 已启用模型
+              - generic [ref=e51]: "3"
+              - generic [ref=e52]: 当前站点已启用
+            - generic [ref=e53]:
+              - generic [ref=e54]:
+                - img [ref=e55]
+                - text: 用户分组
+              - generic [ref=e59]: "2"
+              - generic [ref=e60]: 创建 Key 时可用的分组
+            - generic [ref=e61]:
+              - generic [ref=e62]:
+                - img [ref=e63]
+                - text: 供应商
+              - generic [ref=e66]: "3"
+              - generic [ref=e67]: 模型会按你的用户分组和管理员计价设置进行过滤。
+      - generic [ref=e68]:
+        - link "可用模型 查找模型 ID，比较价格，然后复制到你的客户端中使用。" [ref=e69] [cursor=pointer]:
+          - /url: /pricing
+          - img [ref=e71]
+          - heading "可用模型" [level=2] [ref=e74]
+          - paragraph [ref=e75]: 查找模型 ID，比较价格，然后复制到你的客户端中使用。
+        - link "排行榜 基于真实用量数据的公开排行榜页面。" [ref=e76] [cursor=pointer]:
+          - /url: /rankings
+          - img [ref=e78]
+          - heading "排行榜" [level=2] [ref=e80]
+          - paragraph [ref=e81]: 基于真实用量数据的公开排行榜页面。
+        - link "文档 复制 Base URL 和 SDK 示例给你的应用使用" [ref=e82] [cursor=pointer]:
+          - /url: /docs
+          - img [ref=e84]
+          - heading "文档" [level=2] [ref=e86]
+          - paragraph [ref=e87]: 复制 Base URL 和 SDK 示例给你的应用使用
+    - contentinfo [ref=e88]:
+      - generic [ref=e89]:
+        - generic [ref=e91]:
+          - link "Astra Relay Astra Relay" [ref=e92] [cursor=pointer]:
+            - /url: /
+            - img "Astra Relay" [ref=e93]
+            - generic [ref=e94]: Astra Relay
+          - paragraph [ref=e95]: 强大的 API 管理平台
+        - generic [ref=e96]:
+          - paragraph [ref=e97]: © 2026 Astra Relay. 版权所有。
+          - generic [ref=e99]:
+            - text: © 2026
+            - link "New API" [ref=e100] [cursor=pointer]:
+              - /url: https://github.com/QuantumNous/new-api
+            - text: . 版权所有，由项目贡献者设计与开发。
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=e101]:
+        - img [ref=e103]
+        - generic [ref=e107]: mock only
+  - generic [ref=e108]:
+    - img [ref=e110]
+    - button "Open Tanstack query devtools" [ref=e158] [cursor=pointer]:
+      - img [ref=e159]

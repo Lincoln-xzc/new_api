@@ -24,7 +24,12 @@ import {
   type SystemConfig,
   DEFAULT_CURRENCY_CONFIG,
 } from '@/stores/system-config-store'
-import { DEFAULT_SYSTEM_NAME, DEFAULT_LOGO } from '@/lib/constants'
+import {
+  DEFAULT_LOGO,
+  DEFAULT_SYSTEM_NAME,
+  LEGACY_LOGO,
+  LEGACY_SYSTEM_NAME,
+} from '@/lib/constants'
 import { applyFaviconToDom } from '@/lib/dom-utils'
 
 interface UseSystemConfigOptions {
@@ -56,6 +61,18 @@ function toNumber(value: unknown, fallback: number): number {
     if (!Number.isNaN(parsed)) return parsed
   }
   return fallback
+}
+
+function normalizeSystemName(value: string | undefined): string {
+  const name = value?.trim()
+  if (!name || name === LEGACY_SYSTEM_NAME) return DEFAULT_SYSTEM_NAME
+  return name
+}
+
+function normalizeLogo(value: string | undefined): string {
+  const logo = value?.trim()
+  if (!logo || logo === LEGACY_LOGO) return DEFAULT_LOGO
+  return logo
 }
 
 /**
@@ -92,8 +109,8 @@ export function mapStatusDataToConfig(
   }
 
   return {
-    systemName: data.system_name || DEFAULT_SYSTEM_NAME,
-    logo: data.logo || DEFAULT_LOGO,
+    systemName: normalizeSystemName(data.system_name),
+    logo: normalizeLogo(data.logo),
     footerHtml: data.footer_html,
     demoSiteEnabled: data.demo_site_enabled,
     displayTokenStatEnabled: data.display_token_stat_enabled,

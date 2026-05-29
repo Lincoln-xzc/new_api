@@ -1,8 +1,8 @@
 <div align="center">
 
-![new-api](/web/default/public/logo.png)
+![Astra Relay](/web/default/public/logo.svg)
 
-# New API
+# Astra Relay
 
 🍥 **Next-Generation Large Model Gateway and AI Asset Management System**
 
@@ -452,7 +452,7 @@ Welcome all forms of contribution!
 
 <div align="center">
 
-### 💖 Thank you for using New API
+### 💖 Thank you for using Astra Relay
 
 If this project is helpful to you, welcome to give us a ⭐️ Star！
 

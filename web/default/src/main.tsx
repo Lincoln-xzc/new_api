@@ -29,6 +29,12 @@ import i18next from 'i18next'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
 import { getStatus } from '@/lib/api'
+import {
+  DEFAULT_LOGO,
+  DEFAULT_SYSTEM_NAME,
+  LEGACY_LOGO,
+  LEGACY_SYSTEM_NAME,
+} from '@/lib/constants'
 import '@/lib/dayjs'
 import { applyFaviconToDom } from '@/lib/dom-utils'
 import { handleServerError } from '@/lib/handle-server-error'
@@ -113,6 +119,14 @@ const rootElement = document.getElementById('root')!
 ;(function initSystemBranding() {
   try {
     if (typeof window === 'undefined' || typeof document === 'undefined') return
+    const normalizeName = (value: unknown) => {
+      const name = typeof value === 'string' ? value.trim() : ''
+      return !name || name === LEGACY_SYSTEM_NAME ? DEFAULT_SYSTEM_NAME : name
+    }
+    const normalizeLogo = (value: unknown) => {
+      const logo = typeof value === 'string' ? value.trim() : ''
+      return !logo || logo === LEGACY_LOGO ? DEFAULT_LOGO : logo
+    }
     const apply = (name: string) => {
       document.title = name
       const metaTitle = document.querySelector(
@@ -125,8 +139,8 @@ const rootElement = document.getElementById('root')!
       const saved = localStorage.getItem('status')
       if (saved) {
         const s = JSON.parse(saved)
-        if (s?.system_name) apply(s.system_name)
-        if (s?.logo) applyFaviconToDom(s.logo)
+        apply(normalizeName(s?.system_name))
+        applyFaviconToDom(normalizeLogo(s?.logo))
       }
     } catch {
       /* empty */
@@ -134,15 +148,13 @@ const rootElement = document.getElementById('root')!
     // Background refresh
     getStatus()
       .then((s) => {
-        if (s?.system_name) {
-          apply(s.system_name as string)
-          try {
-            localStorage.setItem('status', JSON.stringify(s))
-          } catch {
-            /* empty */
-          }
+        apply(normalizeName(s?.system_name))
+        try {
+          localStorage.setItem('status', JSON.stringify(s))
+        } catch {
+          /* empty */
         }
-        if (s?.logo) applyFaviconToDom(s.logo as string)
+        applyFaviconToDom(normalizeLogo(s?.logo))
       })
       .catch(() => {
         /* empty */
